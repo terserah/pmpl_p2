@@ -11,10 +11,13 @@ class PostModel {
     required this.body,
   });
 
-  // TODO: Lengkapi factory constructor untuk parsing JSON ke Object.
-  // Mahasiswa harus mengambil nilai id, userId, title, dan body dari json.
+  // Factory constructor parsing dari JSON ke Object
   factory PostModel.fromJson(Map<String, dynamic> json) {
-    // Contoh selesai: return PostModel(id: json['id'], userId: json['userId'], ...);
-    return PostModel(id: 0, userId: 0, title: '', body: '');
+    return PostModel(
+      id: json['id'],
+      userId: json['userId'],
+      title: json['title'] ?? '',
+      body: json['body'] ?? '',
+    );
   }
 }
